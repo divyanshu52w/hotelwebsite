@@ -1,0 +1,1391 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aurelia Grand Hotel &amp; Spa — Coastal Sanctuary</title>
+    <meta
+      name="description"
+      content="Experience Aurelia Grand Hotel &amp; Spa: cliffside ocean suites, private pool villas, fine dining, holistic spa sanctuary, seamless customer registration, and direct booking."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="assets/images/hero-resort.jpg"
+      fetchpriority="high"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Top announcement bar -->
+    <div class="announcement-bar" role="region" aria-label="Direct booking offer">
+      <p>
+        Book direct &amp; enjoy complimentary breakfast, airport transfer &amp; 15% savings with code
+        <button type="button" class="promo-pill" data-apply-promo="AURELIA15">AURELIA15</button>
+      </p>
+      <button
+        type="button"
+        class="announcement-close"
+        aria-label="Dismiss announcement"
+        id="dismiss-announcement"
+      >
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Site Header -->
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand" aria-label="Aurelia Grand Hotel &amp; Spa Home">
+          <svg class="brand-mark" viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="33" height="33" fill="none" stroke="currentColor" stroke-width="1.2" />
+            <path d="M18 7 28 28h-3.2L18 13.6 11.2 28H8L18 7Z" fill="currentColor" />
+            <path d="M13 22.5h10" stroke="currentColor" stroke-width="1.2" />
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">Aurelia Grand</span>
+            <span class="brand-sub">Hotel &amp; Spa</span>
+          </span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Primary">
+          <a href="#rooms">Rooms</a>
+          <a href="#offers">Offers</a>
+          <a href="#dining">Dining</a>
+          <a href="#spa">Spa &amp; Experiences</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="header-auth-btn">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.7" />
+              <path d="M4.5 20a7.5 7.5 0 0 1 15 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+            </svg>
+            <span id="header-auth-label">Register</span>
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" data-open-booking>Book Stay</button>
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            aria-label="Open navigation menu"
+            aria-controls="nav-drawer"
+            id="open-nav-drawer"
+          >
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- Hero Section -->
+      <section class="hero" id="top" aria-label="Welcome to Aurelia Grand">
+        <div class="hero-media">
+          <img
+            src="assets/images/hero-resort.jpg"
+            alt="Aurelia Grand cliffside infinity pool overlooking the Mediterranean Sea at golden hour sunset"
+            class="hero-img"
+            width="1600"
+            height="900"
+            fetchpriority="high"
+          />
+          <div class="hero-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="container hero-content">
+          <p class="eyebrow eyebrow-light">Amalfi Coast · Established 1928</p>
+          <h1 class="hero-title">Timeless Coastal Luxury &amp; Quiet Refinement</h1>
+          <p class="hero-subtitle">
+            Fifty-eight sunlit suites, private plunge-pool villas, cliffside dining, and a holistic
+            travertine spa perched high above the sea.
+          </p>
+          <div class="hero-ctas">
+            <button type="button" class="btn btn-gold" data-open-booking>Reserve Your Stay</button>
+            <button type="button" class="btn btn-outline-light" data-open-auth="register">
+              Guest Registration
+            </button>
+          </div>
+          <div class="hero-trust" aria-label="Hotel recognition">
+            <span><strong>4.9 / 5</strong> Guest Rating</span>
+            <span class="dot" aria-hidden="true"></span>
+            <span>Five-Star Coastal Sanctuary</span>
+            <span class="dot" aria-hidden="true"></span>
+            <span>24/7 Butler Concierge</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Floating Availability Bar -->
+      <section class="booking-bar-section" aria-label="Check room availability">
+        <div class="container">
+          <search>
+            <form id="availability-form" class="booking-bar" novalidate>
+              <div class="booking-field">
+                <label for="avail-checkin">Check-in</label>
+                <input type="date" id="avail-checkin" name="checkin" required />
+              </div>
+              <div class="booking-field">
+                <label for="avail-checkout">Check-out</label>
+                <input type="date" id="avail-checkout" name="checkout" required />
+              </div>
+              <div class="booking-field">
+                <label for="avail-guests">Guests</label>
+                <select id="avail-guests" name="guests">
+                  <option value="1">1 Guest</option>
+                  <option value="2" selected>2 Guests</option>
+                  <option value="3">3 Guests</option>
+                  <option value="4">4 Guests</option>
+                  <option value="5">5+ Guests</option>
+                </select>
+              </div>
+              <div class="booking-field">
+                <label for="avail-rooms">Rooms</label>
+                <select id="avail-rooms" name="rooms">
+                  <option value="1" selected>1 Room</option>
+                  <option value="2">2 Rooms</option>
+                  <option value="3">3 Rooms</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary booking-bar-submit">
+                Check Availability
+              </button>
+            </form>
+          </search>
+          <p class="booking-bar-feedback" id="avail-feedback" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- Sanctuary Story & Key Highlights -->
+      <section class="section intro-section" aria-labelledby="intro-heading">
+        <div class="container intro-grid">
+          <div class="intro-copy">
+            <p class="eyebrow">The Aurelia Philosophy</p>
+            <h2 id="intro-heading" class="section-title">
+              Where warm limestone meets unhurried horizon living.
+            </h2>
+            <p class="lead">
+              Designed for discerning travelers seeking restoration and effortless hospitality,
+              Aurelia Grand blends century-old coastal architecture with personalized digital
+              convenience—from express guest registration to bespoke private itineraries.
+            </p>
+            <div class="intro-perks">
+              <div class="perk-item">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                  <path d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Best direct rate guarantee &amp; flexible cancellation</span>
+              </div>
+              <div class="perk-item">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                  <path d="M12 6v6l4 2m6-2a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Online express check-in &amp; member loyalty rewards</span>
+              </div>
+              <div class="perk-item">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                  <path d="M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Private terrace or garden plunge pool in every suite</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-card" aria-label="Hotel statistics">
+            <div class="stat-item">
+              <span class="stat-value">58</span>
+              <span class="stat-label">Suites &amp; Private Villas</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">3</span>
+              <span class="stat-label">Signature Dining Venues</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">4.9</span>
+              <span class="stat-label">Average Guest Score</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">24/7</span>
+              <span class="stat-label">Concierge &amp; Room Service</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Rooms & Suites Section -->
+      <section class="section section-muted" id="rooms" aria-labelledby="rooms-heading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Accommodations</p>
+              <h2 id="rooms-heading" class="section-title">Rooms, Suites &amp; Private Villas</h2>
+            </div>
+            <div class="filter-bar" role="group" aria-label="Filter rooms by category">
+              <button type="button" class="filter-chip is-active" data-room-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="filter-chip" data-room-filter="suites" aria-pressed="false">Suites</button>
+              <button type="button" class="filter-chip" data-room-filter="ocean" aria-pressed="false">Ocean View</button>
+              <button type="button" class="filter-chip" data-room-filter="villas" aria-pressed="false">Villas</button>
+            </div>
+          </div>
+
+          <div class="stay-summary-banner" id="stay-summary-banner" hidden>
+            <p id="stay-summary-text"></p>
+            <button type="button" class="btn btn-ghost btn-xs" id="clear-stay-filter">Reset Dates</button>
+          </div>
+
+          <div class="rooms-grid" id="rooms-grid">
+            <!-- Rendered via js/app.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Membership / Customer Registration CTA Banner -->
+      <section class="section membership-banner" aria-labelledby="member-heading">
+        <div class="container membership-grid">
+          <div>
+            <p class="eyebrow eyebrow-light">Aurelia Circle Membership</p>
+            <h2 id="member-heading" class="section-title title-light">
+              Register once for effortless stays &amp; exclusive privileges.
+            </h2>
+            <p class="lead lead-light">
+              Create your guest account to unlock instant member pricing, express check-in
+              preferences, room upgrades on arrival, complimentary late check-out, and centralized
+              access to every reservation.
+            </p>
+          </div>
+          <div class="membership-card">
+            <ul class="benefit-list">
+              <li>10% instant savings on every direct booking</li>
+              <li>500 welcome points upon registration</li>
+              <li>Saved pillow, dining &amp; arrival preferences</li>
+              <li>Priority spa &amp; rooftop table reservations</li>
+            </ul>
+            <div class="membership-actions">
+              <button type="button" class="btn btn-gold" data-open-auth="register">
+                Create Guest Account
+              </button>
+              <button type="button" class="btn btn-outline-light" data-open-auth="signin">
+                Member Sign In
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Special Offers & Packages -->
+      <section class="section" id="offers" aria-labelledby="offers-heading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Curated Escapes</p>
+              <h2 id="offers-heading" class="section-title">Seasonal Offers &amp; Packages</h2>
+            </div>
+            <p class="section-subtitle">
+              Apply any offer directly to your reservation with a single click.
+            </p>
+          </div>
+
+          <div class="offers-grid" id="offers-grid">
+            <!-- Rendered via js/app.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Fine Dining Section -->
+      <section class="section section-muted" id="dining" aria-labelledby="dining-heading">
+        <div class="container split-feature">
+          <div class="split-media">
+            <img
+              src="assets/images/dining-fine.jpg"
+              alt="Candlelit fine dining restaurant interior with linen tables and arched windows facing the ocean at twilight"
+              class="feature-img"
+              width="1200"
+              height="900"
+              loading="lazy"
+            />
+          </div>
+          <div class="split-content">
+            <p class="eyebrow">Culinary Arts</p>
+            <h2 id="dining-heading" class="section-title">La Terrazza &amp; Coastal Dining</h2>
+            <p class="lead">
+              Celebrate seasonal Mediterranean flavors harvested from neighboring hillsides and
+              local day-boat fisheries, paired with rare cellar vintages and sunset aperitivos.
+            </p>
+
+            <div class="venue-list">
+              <article class="venue-item">
+                <div>
+                  <h3>La Terrazza Fine Dining</h3>
+                  <p>Candlelit tasting menus · 6:30 PM – 10:30 PM</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" data-open-inquiry="dining" data-venue="La Terrazza Fine Dining">
+                  Reserve Table
+                </button>
+              </article>
+              <article class="venue-item">
+                <div>
+                  <h3>Solstice Rooftop Lounge</h3>
+                  <p>Artisanal cocktails &amp; raw bar · 4:00 PM – 12:30 AM</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" data-open-inquiry="dining" data-venue="Solstice Rooftop Lounge">
+                  Reserve Table
+                </button>
+              </article>
+              <article class="venue-item">
+                <div>
+                  <h3>Olive Grove Conservatory</h3>
+                  <p>Artisan breakfast &amp; afternoon tea · 7:00 AM – 5:00 PM</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" data-open-inquiry="dining" data-venue="Olive Grove Conservatory">
+                  Reserve Table
+                </button>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Spa, Wellness & Experiences -->
+      <section class="section" id="spa" aria-labelledby="spa-heading">
+        <div class="container">
+          <div class="split-feature split-reverse">
+            <div class="split-media">
+              <img
+                src="assets/images/spa-sanctuary.jpg"
+                alt="Tranquil luxury spa sanctuary with heated indoor stone pool beneath warm travertine arches and sunlit skylights"
+                class="feature-img"
+                width="1200"
+                height="900"
+                loading="lazy"
+              />
+            </div>
+            <div class="split-content">
+              <p class="eyebrow">Wellness Sanctuary</p>
+              <h2 id="spa-heading" class="section-title">The Travertine Thermal Spa</h2>
+              <p class="lead">
+                Restore stillness in our subterranean thermal baths, cedar saunas, and private
+                botanical treatment suites designed for unhurried sensory renewal.
+              </p>
+              <div class="spa-menu">
+                <div class="spa-row">
+                  <div>
+                    <h3>Mediterranean Salt Stone Ritual</h3>
+                    <p>90 min · Mineral exfoliation &amp; warm basalt massage</p>
+                  </div>
+                  <span class="spa-price">$240</span>
+                </div>
+                <div class="spa-row">
+                  <div>
+                    <h3>Citrus &amp; Neroli Renewal Facial</h3>
+                    <p>75 min · Organic botanical hydration &amp; sculpting</p>
+                  </div>
+                  <span class="spa-price">$195</span>
+                </div>
+                <div class="spa-row">
+                  <div>
+                    <h3>Private Sunset Yacht Charter</h3>
+                    <p>3 hrs · Skippered coastal cruise with champagne</p>
+                  </div>
+                  <span class="spa-price">$680</span>
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary" data-open-inquiry="spa">
+                Book Spa or Experience
+              </button>
+            </div>
+          </div>
+
+          <div class="amenities-strip" aria-label="Hotel facilities and amenities">
+            <div class="amenity-card">
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                <path d="M2 16c1.5 1.5 3.5 1.5 5 0s3.5-1.5 5 0 3.5 1.5 5 0 3.5-1.5 5 0M2 20c1.5 1.5 3.5 1.5 5 0s3.5-1.5 5 0 3.5 1.5 5 0 3.5-1.5 5 0M6 12V6a2 2 0 0 1 4 0v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+              <h3>Heated Infinity Pool</h3>
+              <p>Panoramic saltwater pool with private cabanas.</p>
+            </div>
+            <div class="amenity-card">
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                <path d="M5 12h14M12 5a7 7 0 1 0 7 7M12 9v3l2 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+              <h3>Fitness Atelier</h3>
+              <p>24-hour studio with sea views &amp; personal training.</p>
+            </div>
+            <div class="amenity-card">
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                <path d="M3 15l2-6a2 2 0 0 1 1.9-1.4h10.2A2 2 0 0 1 19 9l2 6M3 15h18v3H3v-3Zm3.5 0v-2m11 2v-2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <h3>Chauffeur Transfers</h3>
+              <p>Private luxury airport pickup &amp; coastal shuttles.</p>
+            </div>
+            <div class="amenity-card">
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                <path d="M4 12a8 8 0 0 1 16 0M7.5 14.5a4.5 4.5 0 0 1 9 0M12 18h.01" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+              <h3>High-Speed Fiber Wi-Fi</h3>
+              <p>Complimentary property-wide connectivity.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gallery Section -->
+      <section class="section section-muted" id="gallery" aria-labelledby="gallery-heading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Visual Journal</p>
+              <h2 id="gallery-heading" class="section-title">Inside Aurelia Grand</h2>
+            </div>
+            <div class="filter-bar" role="group" aria-label="Filter gallery photos">
+              <button type="button" class="filter-chip is-active" data-gallery-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="filter-chip" data-gallery-filter="suites" aria-pressed="false">Suites</button>
+              <button type="button" class="filter-chip" data-gallery-filter="dining" aria-pressed="false">Dining</button>
+              <button type="button" class="filter-chip" data-gallery-filter="wellness" aria-pressed="false">Wellness</button>
+            </div>
+          </div>
+
+          <div class="gallery-grid" id="gallery-grid">
+            <!-- Rendered via js/app.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Events & Celebrations Banner -->
+      <section class="section events-section" aria-labelledby="events-heading">
+        <div class="container events-card">
+          <div class="events-copy">
+            <p class="eyebrow">Gatherings &amp; Milestones</p>
+            <h2 id="events-heading" class="section-title">
+              Destination Weddings, Retreats &amp; Private Celebrations
+            </h2>
+            <p class="lead">
+              Host intimate cliffside vows, executive offsites, or milestone dinners for up to 140
+              guests with dedicated event architecture and bespoke culinary curation.
+            </p>
+          </div>
+          <div class="events-action">
+            <button type="button" class="btn btn-primary" data-open-inquiry="event">
+              Inquire About Events
+            </button>
+            <span class="helper-note">Dedicated planner responds within 24 hours</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Guest Reviews -->
+      <section class="section section-muted" id="reviews" aria-labelledby="reviews-heading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Guest Voices</p>
+              <h2 id="reviews-heading" class="section-title">Reflections From Our Guests</h2>
+            </div>
+            <div class="rating-summary" aria-label="Rated 4.9 out of 5 from 1,284 verified stays">
+              <span class="rating-score">4.9</span>
+              <div>
+                <div class="stars" aria-hidden="true">★★★★★</div>
+                <span class="rating-count">1,284 verified stays</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="reviews-grid">
+            <article class="review-card">
+              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <blockquote>
+                “Registering online beforehand made arrival effortless. Our Ocean View Suite opened
+                onto the quietest terrace overlooking the horizon—we extended by two nights.”
+              </blockquote>
+              <footer>
+                <strong>Elena &amp; Marco Rossi</strong>
+                <span>Milan · Royal Penthouse Suite</span>
+              </footer>
+            </article>
+            <article class="review-card">
+              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <blockquote>
+                “The thermal travertine spa pool feels like another century, while dining at La
+                Terrazza at twilight was the undisputed highlight of our anniversary.”
+              </blockquote>
+              <footer>
+                <strong>Claire Donovan</strong>
+                <span>London · Garden Pool Villa</span>
+              </footer>
+            </article>
+            <article class="review-card">
+              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <blockquote>
+                “Impeccable service from the concierge team. Having our dining bookings, spa time,
+                and room folio all neatly inside the guest portal was wonderfully thoughtful.”
+              </blockquote>
+              <footer>
+                <strong>Arjun Mehta</strong>
+                <span>Mumbai · Ocean View Deluxe</span>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact, Location & FAQ -->
+      <section class="section" id="contact" aria-labelledby="contact-heading">
+        <div class="container contact-grid">
+          <div class="contact-info">
+            <p class="eyebrow">Visit &amp; Concierge</p>
+            <h2 id="contact-heading" class="section-title">Reach Our Team</h2>
+            <p class="lead">
+              Whether arranging a private transfer, customizing an arrival celebration, or planning
+              a long stay, our concierge is available around the clock.
+            </p>
+
+            <dl class="info-list">
+              <div>
+                <dt>Address</dt>
+                <dd>Via Belvedere 42, 84011 Ravello, Amalfi Coast, Italy</dd>
+              </div>
+              <div>
+                <dt>Reservations</dt>
+                <dd><a href="tel:+390895550194">+39 089 555 0194</a></dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd><a href="mailto:concierge@aureliagrand.example">concierge@aureliagrand.example</a></dd>
+              </div>
+              <div>
+                <dt>Check-in / Check-out</dt>
+                <dd>Check-in from 3:00 PM · Check-out until 12:00 PM (Members: 2:00 PM)</dd>
+              </div>
+            </dl>
+
+            <!-- Accessible native accordion -->
+            <div class="accordion faq-accordion" aria-labelledby="faq-heading">
+              <h3 id="faq-heading" class="faq-title">Frequently Asked Questions</h3>
+              <details>
+                <summary>How does customer registration work?</summary>
+                <div class="details-body">
+                  <p>
+                    Click <strong>Register</strong> in the top bar to create your Aurelia Circle
+                    profile in under a minute. Your account unlocks 10% member rates, express
+                    check-in details, saved preferences, and a personal portal for all bookings.
+                  </p>
+                </div>
+              </details>
+              <details>
+                <summary>Is breakfast and Wi-Fi included with direct bookings?</summary>
+                <div class="details-body">
+                  <p>
+                    Yes. Every direct reservation includes daily breakfast at Olive Grove
+                    Conservatory, high-speed fiber Wi-Fi, and full access to the heated infinity
+                    pool and fitness studio.
+                  </p>
+                </div>
+              </details>
+              <details>
+                <summary>What is the cancellation policy?</summary>
+                <div class="details-body">
+                  <p>
+                    Flexible rates may be modified or cancelled free of charge up to 48 hours prior
+                    to arrival. Seasonal packages clearly display their terms during checkout.
+                  </p>
+                </div>
+              </details>
+              <details>
+                <summary>Can I arrange airport transfers or special occasions?</summary>
+                <div class="details-body">
+                  <p>
+                    Private chauffeur transfers, floral arrangements, champagne welcomes, and yacht
+                    charters can be added during room booking or requested via the concierge form.
+                  </p>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <div class="contact-form-card">
+            <h3>Send a Concierge Inquiry</h3>
+            <form id="contact-form" novalidate>
+              <div class="field">
+                <label for="contact-name">Full name <span class="req" aria-hidden="true">*</span></label>
+                <input
+                  type="text"
+                  id="contact-name"
+                  name="name"
+                  required
+                  autocomplete="name"
+                  pattern="[\p{L}\.\- ']+"
+                  enterkeyhint="next"
+                  data-error="contact-name-error"
+                />
+                <div id="contact-name-error" class="error-msg">
+                  <span role="img" aria-label="Error">!</span> Please enter your full name.
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="contact-email">Email address <span class="req" aria-hidden="true">*</span></label>
+                <span id="contact-email-hint" class="hint">Format: you@example.com</span>
+                <input
+                  type="email"
+                  id="contact-email"
+                  name="email"
+                  required
+                  autocomplete="email"
+                  spellcheck="false"
+                  autocapitalize="none"
+                  enterkeyhint="next"
+                  aria-describedby="contact-email-hint"
+                  data-error="contact-email-error"
+                />
+                <div id="contact-email-error" class="error-msg">
+                  <span role="img" aria-label="Error">!</span> Enter an email address in the format you@example.com.
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="contact-topic">Subject</label>
+                <select id="contact-topic" name="topic">
+                  <option value="reservation">Room Reservation Assistance</option>
+                  <option value="registration">Guest Account &amp; Registration</option>
+                  <option value="transfer">Airport Transfer &amp; Arrival</option>
+                  <option value="dining">Dining or Spa Request</option>
+                  <option value="events">Wedding or Private Event</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="contact-message">Message <span class="req" aria-hidden="true">*</span></label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows="4"
+                  required
+                  minlength="10"
+                  enterkeyhint="done"
+                  data-error="contact-message-error"
+                  placeholder="Share your travel dates or how our concierge can assist you..."
+                ></textarea>
+                <div id="contact-message-error" class="error-msg">
+                  <span role="img" aria-label="Error">!</span> Please enter at least 10 characters.
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+              <p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a href="#top" class="brand brand-light">
+            <svg class="brand-mark" viewBox="0 0 36 36" width="30" height="30" aria-hidden="true">
+              <rect x="1.5" y="1.5" width="33" height="33" fill="none" stroke="currentColor" stroke-width="1.2" />
+              <path d="M18 7 28 28h-3.2L18 13.6 11.2 28H8L18 7Z" fill="currentColor" />
+              <path d="M13 22.5h10" stroke="currentColor" stroke-width="1.2" />
+            </svg>
+            <span class="brand-text">
+              <span class="brand-name">Aurelia Grand</span>
+              <span class="brand-sub">Hotel &amp; Spa</span>
+            </span>
+          </a>
+          <p>
+            A five-star coastal sanctuary dedicated to timeless architecture, restorative wellness,
+            and warm personal hospitality.
+          </p>
+        </div>
+
+        <nav class="footer-col" aria-label="Explore">
+          <h3>Explore</h3>
+          <a href="#rooms">Rooms &amp; Suites</a>
+          <a href="#offers">Seasonal Offers</a>
+          <a href="#dining">Dining &amp; Bar</a>
+          <a href="#spa">Spa &amp; Experiences</a>
+          <a href="#gallery">Photo Gallery</a>
+        </nav>
+
+        <nav class="footer-col" aria-label="Guest Services">
+          <h3>Guest Services</h3>
+          <button type="button" class="footer-link-btn" data-open-auth="register">Guest Registration</button>
+          <button type="button" class="footer-link-btn" data-open-auth="signin">Member Sign In</button>
+          <button type="button" class="footer-link-btn" data-open-booking>Book a Stay</button>
+          <button type="button" class="footer-link-btn" id="footer-portal-btn">My Reservations</button>
+          <a href="#contact">Concierge Contact</a>
+        </nav>
+
+        <div class="footer-newsletter">
+          <h3>Private Dispatches</h3>
+          <p>Receive seasonal invitations, chef's table openings, and member-only rates.</p>
+          <form id="newsletter-form" class="newsletter-form" novalidate>
+            <label for="newsletter-email" class="visually-hidden">Email address</label>
+            <input
+              type="email"
+              id="newsletter-email"
+              name="email"
+              required
+              autocomplete="email"
+              spellcheck="false"
+              placeholder="Your email address"
+              data-error="newsletter-error"
+            />
+            <button type="submit" class="btn btn-gold btn-sm">Subscribe</button>
+          </form>
+          <div id="newsletter-error" class="error-msg error-msg-light">
+            <span role="img" aria-label="Error">!</span> Enter a valid email address.
+          </div>
+          <p class="form-status form-status-light" id="newsletter-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <p>© 2026 Aurelia Grand Hotel &amp; Spa. Demo hospitality website — data is stored locally in your browser.</p>
+        <div class="footer-legal">
+          <a href="#contact">Privacy</a>
+          <a href="#contact">Terms</a>
+          <a href="#contact">Accessibility</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ================================================================
+         MODAL 1: Customer Registration & Sign-In Window
+         ================================================================ -->
+    <dialog id="auth-dialog" class="modal modal-lg" closedby="any" aria-labelledby="auth-dialog-title">
+      <div class="modal-split">
+        <aside class="modal-aside" aria-hidden="true">
+          <img src="assets/images/room-penthouse.jpg" alt="" class="modal-aside-img" loading="lazy" />
+          <div class="modal-aside-overlay"></div>
+          <div class="modal-aside-copy">
+            <p class="eyebrow eyebrow-light">Aurelia Circle</p>
+            <p class="aside-quote">“Your sanctuary awaits—personalized from your very first arrival.”</p>
+            <ul class="aside-perks">
+              <li>10% exclusive member savings</li>
+              <li>500 welcome reward points</li>
+              <li>Express digital check-in</li>
+              <li>Saved suite &amp; dining preferences</li>
+            </ul>
+          </div>
+        </aside>
+
+        <div class="modal-main">
+          <div class="modal-header">
+            <h1 id="auth-dialog-title" class="modal-title">Guest Registration</h1>
+            <button type="button" class="modal-close" command="close" commandfor="auth-dialog" data-close-dialog aria-label="Close registration window">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Tab switcher -->
+          <div class="modal-tabs" role="tablist" aria-label="Account options">
+            <button
+              type="button"
+              role="tab"
+              id="tab-register"
+              class="modal-tab is-active"
+              aria-selected="true"
+              aria-controls="panel-register"
+            >
+              Create Account
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-signin"
+              class="modal-tab"
+              aria-selected="false"
+              aria-controls="panel-signin"
+            >
+              Member Sign In
+            </button>
+          </div>
+
+          <!-- Registration Form Panel -->
+          <div id="panel-register" role="tabpanel" aria-labelledby="tab-register">
+            <form id="register-form" novalidate>
+              <div class="field-row">
+                <div class="field">
+                  <label for="reg-name">Full name <span class="req" aria-hidden="true">*</span></label>
+                  <input
+                    type="text"
+                    id="reg-name"
+                    name="fullName"
+                    required
+                    autocomplete="name"
+                    pattern="[\p{L}\.\- ']+"
+                    enterkeyhint="next"
+                    autofocus
+                    placeholder="e.g. Elena Rossi"
+                    data-error="reg-name-error"
+                  />
+                  <div id="reg-name-error" class="error-msg">
+                    <span role="img" aria-label="Error">!</span> Please enter your full name using letters, spaces, or hyphens.
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="reg-phone">Phone number <span class="req" aria-hidden="true">*</span></label>
+                  <input
+                    type="tel"
+                    id="reg-phone"
+                    name="phone"
+                    required
+                    autocomplete="tel"
+                    enterkeyhint="next"
+                    placeholder="+1 555 019 2834"
+                    pattern="[\+\d\s\(\)\-]{7,20}"
+                    data-error="reg-phone-error"
+                  />
+                  <div id="reg-phone-error" class="error-msg">
+                    <span role="img" aria-label="Error">!</span> Enter a valid phone number (at least 7 digits).
+                  </div>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="reg-email">Email address <span class="req" aria-hidden="true">*</span></label>
+                <span id="reg-email-hint" class="hint">Used for your sign-in ID and booking confirmations.</span>
+                <input
+                  type="email"
+                  id="reg-email"
+                  name="email"
+                  required
+                  autocomplete="username"
+                  spellcheck="false"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  enterkeyhint="next"
+                  aria-describedby="reg-email-hint"
+                  placeholder="you@example.com"
+                  data-error="reg-email-error"
+                />
+                <div id="reg-email-error" class="error-msg">
+                  <span role="img" aria-label="Error">!</span> Enter an email address in the format you@example.com.
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="reg-country">Country / Region</label>
+                  <input
+                    type="text"
+                    id="reg-country"
+                    name="country"
+                    list="country-list"
+                    autocomplete="country-name"
+                    enterkeyhint="next"
+                    placeholder="Select or type country"
+                  />
+                  <datalist id="country-list">
+                    <option value="India"></option>
+                    <option value="Italy"></option>
+                    <option value="United States"></option>
+                    <option value="United Kingdom"></option>
+                    <option value="France"></option>
+                    <option value="Germany"></option>
+                    <option value="United Arab Emirates"></option>
+                    <option value="Singapore"></option>
+                    <option value="Australia"></option>
+                    <option value="Japan"></option>
+                    <option value="Canada"></option>
+                  </datalist>
+                </div>
+
+                <div class="field">
+                  <label for="reg-id-type">ID for Express Check-In</label>
+                  <select id="reg-id-type" name="idType">
+                    <option value="Passport">Passport</option>
+                    <option value="National ID">National ID</option>
+                    <option value="Driver's License">Driver's License</option>
+                    <option value="Provide at desk">Provide at front desk</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="reg-password">Create password <span class="req" aria-hidden="true">*</span></label>
+                <ul id="reg-password-rules" class="rules-list">
+                  <li>At least 8 characters</li>
+                  <li>One uppercase &amp; one lowercase letter</li>
+                  <li>One number &amp; one special character</li>
+                </ul>
+                <div class="password-wrap">
+                  <input
+                    type="password"
+                    id="reg-password"
+                    name="password"
+                    required
+                    autocomplete="new-password"
+                    minlength="8"
+                    pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[\W_]).{8,}"
+                    enterkeyhint="next"
+                    aria-describedby="reg-password-rules"
+                    data-error="reg-password-error"
+                  />
+                  <button
+                    type="button"
+                    class="toggle-pw-btn"
+                    data-toggle-password="reg-password"
+                    aria-pressed="false"
+                    aria-label="Show password"
+                  >
+                    Show
+                  </button>
+                </div>
+                <div id="reg-password-error" class="error-msg">
+                  <span role="img" aria-label="Error">!</span> Password must meet all requirements listed above.
+                </div>
+                <div class="strength-meter" aria-hidden="true">
+                  <span class="strength-bar" id="pw-strength-bar"></span>
+                </div>
+                <span class="strength-label" id="pw-strength-label" aria-live="polite"></span>
+              </div>
+
+              <div class="field">
+                <label for="reg-preference">Stay preference (optional)</label>
+                <select id="reg-preference" name="preference">
+                  <option value="High floor, quiet corner">High floor, quiet corner</option>
+                  <option value="Ocean-facing terrace">Ocean-facing terrace</option>
+                  <option value="Ground floor near pool">Ground floor near pool</option>
+                  <option value="Hypoallergenic pillows">Hypoallergenic pillows</option>
+                  <option value="Vegetarian / vegan dining">Vegetarian / vegan dining</option>
+                </select>
+              </div>
+
+              <div class="field field-checkbox">
+                <input
+                  type="checkbox"
+                  id="reg-terms"
+                  name="terms"
+                  required
+                  data-error="reg-terms-error"
+                />
+                <label for="reg-terms">
+                  I agree to the Aurelia Grand guest terms &amp; privacy notice (demo account stored locally).
+                </label>
+              </div>
+              <div id="reg-terms-error" class="error-msg checkbox-error">
+                <span role="img" aria-label="Error">!</span> Please accept the guest terms to register.
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">Create Guest Account</button>
+              <p class="form-status" id="register-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <!-- Sign-In Form Panel -->
+          <div id="panel-signin" role="tabpanel" aria-labelledby="tab-signin" hidden>
+            <form id="signin-form" novalidate>
+              <div class="field">
+                <label for="signin-email">Email address <span class="req" aria-hidden="true">*</span></label>
+                <input
+                  type="email"
+                  id="signin-email"
+                  name="email"
+                  required
+                  autocomplete="username"
+                  spellcheck="false"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  enterkeyhint="next"
+                  placeholder="you@example.com"
+                  data-error="signin-email-error"
+                />
+                <div id="signin-email-error" class="error-msg">
+                  <span role="img" aria-label="Error">!</span> Enter a valid email address.
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="signin-password">Password <span class="req" aria-hidden="true">*</span></label>
+                <div class="password-wrap">
+                  <input
+                    type="password"
+                    id="signin-password"
+                    name="password"
+                    required
+                    autocomplete="current-password"
+                    enterkeyhint="done"
+                    data-error="signin-password-error"
+                  />
+                  <button
+                    type="button"
+                    class="toggle-pw-btn"
+                    data-toggle-password="signin-password"
+                    aria-pressed="false"
+                    aria-label="Show password"
+                  >
+                    Show
+                  </button>
+                </div>
+                <div id="signin-password-error" class="error-msg">
+                  <span role="img" aria-label="Error">!</span> Please enter your password.
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+              <p class="form-status" id="signin-status" role="status" aria-live="polite"></p>
+              <p class="demo-note">
+                New to Aurelia Grand? Switch to <strong>Create Account</strong> to register and
+                receive 500 welcome points.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- ================================================================
+         MODAL 2: Room Reservation / Checkout Window
+         ================================================================ -->
+    <dialog id="booking-dialog" class="modal modal-lg" closedby="any" aria-labelledby="booking-dialog-title">
+      <div class="modal-header modal-header-padded">
+        <div>
+          <p class="eyebrow">Direct Reservation</p>
+          <h1 id="booking-dialog-title" class="modal-title">Reserve Your Stay</h1>
+        </div>
+        <button type="button" class="modal-close" data-close-dialog aria-label="Close reservation window">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="booking-form-view" class="booking-modal-grid">
+        <form id="booking-form" novalidate>
+          <div class="field">
+            <label for="book-room">Suite or Villa</label>
+            <select id="book-room" name="roomId" required></select>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="book-checkin">Check-in date <span class="req" aria-hidden="true">*</span></label>
+              <input type="date" id="book-checkin" name="checkin" required />
+            </div>
+            <div class="field">
+              <label for="book-checkout">Check-out date <span class="req" aria-hidden="true">*</span></label>
+              <input type="date" id="book-checkout" name="checkout" required />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="book-guests">Guests</label>
+              <select id="book-guests" name="guests">
+                <option value="1">1 Adult</option>
+                <option value="2" selected>2 Adults</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="book-promo">Promo code</label>
+              <div class="inline-action">
+                <input
+                  type="text"
+                  id="book-promo"
+                  name="promo"
+                  autocorrect="off"
+                  autocapitalize="characters"
+                  spellcheck="false"
+                  placeholder="e.g. AURELIA15"
+                />
+                <button type="button" class="btn btn-outline btn-sm" id="apply-promo-btn">Apply</button>
+              </div>
+              <span class="hint" id="promo-feedback"></span>
+            </div>
+          </div>
+
+          <fieldset class="addon-fieldset">
+            <legend>Enhance Your Stay</legend>
+            <label class="addon-option">
+              <input type="checkbox" name="addon" value="transfer" data-price="120" />
+              <span>Private Airport Chauffeur Transfer</span>
+              <strong>$120</strong>
+            </label>
+            <label class="addon-option">
+              <input type="checkbox" name="addon" value="spa" data-price="190" />
+              <span>Couples Thermal Spa Day Pass</span>
+              <strong>$190</strong>
+            </label>
+            <label class="addon-option">
+              <input type="checkbox" name="addon" value="champagne" data-price="85" />
+              <span>Champagne &amp; Artisan Welcome Platter</span>
+              <strong>$85</strong>
+            </label>
+          </fieldset>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="book-guest-name">Guest full name <span class="req" aria-hidden="true">*</span></label>
+              <input
+                type="text"
+                id="book-guest-name"
+                name="guestName"
+                required
+                autocomplete="name"
+                pattern="[\p{L}\.\- ']+"
+                data-error="book-name-error"
+              />
+              <div id="book-name-error" class="error-msg">
+                <span role="img" aria-label="Error">!</span> Please enter the primary guest name.
+              </div>
+            </div>
+            <div class="field">
+              <label for="book-guest-email">Confirmation email <span class="req" aria-hidden="true">*</span></label>
+              <input
+                type="email"
+                id="book-guest-email"
+                name="guestEmail"
+                required
+                autocomplete="email"
+                spellcheck="false"
+                data-error="book-email-error"
+              />
+              <div id="book-email-error" class="error-msg">
+                <span role="img" aria-label="Error">!</span> Enter a valid email address.
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="book-requests">Special requests (optional)</label>
+            <textarea
+              id="book-requests"
+              name="requests"
+              rows="2"
+              placeholder="Early arrival, celebration note, bedding preference..."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full" id="confirm-booking-btn">
+            Confirm Reservation
+          </button>
+        </form>
+
+        <!-- Live Price Breakdown -->
+        <aside class="price-summary" aria-label="Booking summary">
+          <img id="summary-room-img" src="assets/images/room-ocean.jpg" alt="" class="summary-img" />
+          <div class="summary-body">
+            <h2 id="summary-room-name">Ocean View Deluxe</h2>
+            <p class="summary-meta" id="summary-room-meta"></p>
+            <dl class="summary-lines" id="summary-lines">
+              <!-- Populated dynamically -->
+            </dl>
+            <div class="summary-total">
+              <span>Estimated Total</span>
+              <strong id="summary-total-price">$0</strong>
+            </div>
+            <p class="summary-note">
+              Free cancellation up to 48 hours before arrival. Pay at the property upon check-in
+              (demo confirmation).
+            </p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Booking Confirmation View -->
+      <div id="booking-confirm-view" class="confirm-view" hidden>
+        <div class="confirm-badge" aria-hidden="true">✓</div>
+        <h2>Reservation Confirmed</h2>
+        <p id="confirm-subtitle">We look forward to welcoming you to Aurelia Grand.</p>
+        <dl class="confirm-details" id="confirm-details"></dl>
+        <div class="confirm-actions">
+          <button type="button" class="btn btn-primary" id="view-in-portal-btn">View in My Reservations</button>
+          <button type="button" class="btn btn-outline" data-close-dialog>Back to Hotel</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- ================================================================
+         MODAL 3: Room Details Window
+         ================================================================ -->
+    <dialog id="room-dialog" class="modal modal-md" closedby="any" aria-labelledby="room-dialog-title">
+      <div class="room-detail-media">
+        <img id="rd-img" src="assets/images/room-ocean.jpg" alt="" class="rd-image" />
+        <button type="button" class="modal-close modal-close-floating" data-close-dialog aria-label="Close room details">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <div class="room-detail-body">
+        <p class="eyebrow" id="rd-category"></p>
+        <h1 id="room-dialog-title" class="modal-title"></h1>
+        <p class="rd-desc" id="rd-desc"></p>
+        <div class="rd-specs" id="rd-specs"></div>
+        <h2 class="rd-subhead">Suite Amenities</h2>
+        <ul class="rd-amenities" id="rd-amenities"></ul>
+        <div class="rd-footer">
+          <div>
+            <span class="rd-price-value" id="rd-price"></span>
+            <span class="rd-price-unit">/ night</span>
+          </div>
+          <button type="button" class="btn btn-primary" id="rd-book-btn">Reserve This Suite</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- ================================================================
+         MODAL 4: Dining / Spa / Events Inquiry Window
+         ================================================================ -->
+    <dialog id="inquiry-dialog" class="modal modal-sm" closedby="any" aria-labelledby="inquiry-dialog-title">
+      <div class="modal-header modal-header-padded">
+        <div>
+          <p class="eyebrow" id="inquiry-eyebrow">Concierge Reservation</p>
+          <h1 id="inquiry-dialog-title" class="modal-title">Reserve a Table</h1>
+        </div>
+        <button type="button" class="modal-close" data-close-dialog aria-label="Close reservation dialog">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="inquiry-form" class="padded-form" novalidate>
+        <input type="hidden" id="inq-type" name="type" value="dining" />
+        <div class="field">
+          <label for="inq-selection" id="inq-selection-label">Venue</label>
+          <select id="inq-selection" name="selection"></select>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="inq-date">Preferred date <span class="req" aria-hidden="true">*</span></label>
+            <input type="date" id="inq-date" name="date" required />
+          </div>
+          <div class="field">
+            <label for="inq-time">Preferred time</label>
+            <select id="inq-time" name="time">
+              <option value="10:00 AM">10:00 AM</option>
+              <option value="1:00 PM">1:00 PM</option>
+              <option value="4:30 PM">4:30 PM</option>
+              <option value="7:00 PM" selected>7:00 PM</option>
+              <option value="8:30 PM">8:30 PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="inq-party">Party size</label>
+            <select id="inq-party" name="party">
+              <option value="1 Guest">1 Guest</option>
+              <option value="2 Guests" selected>2 Guests</option>
+              <option value="4 Guests">4 Guests</option>
+              <option value="6 Guests">6 Guests</option>
+              <option value="20+ Guests">20+ Guests (Private Event)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="inq-name">Your name <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="inq-name" name="name" required autocomplete="name" data-error="inq-name-error" />
+            <div id="inq-name-error" class="error-msg">
+              <span role="img" aria-label="Error">!</span> Please enter your name.
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="inq-notes">Preferences or dietary notes</label>
+          <textarea id="inq-notes" name="notes" rows="2" placeholder="Window seating, allergies, celebration..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="inq-submit-btn">Confirm Request</button>
+      </form>
+    </dialog>
+
+    <!-- ================================================================
+         MODAL 5: Guest Profile & My Reservations Portal
+         ================================================================ -->
+    <dialog id="portal-dialog" class="modal modal-md" closedby="any" aria-labelledby="portal-dialog-title">
+      <div class="modal-header modal-header-padded">
+        <div>
+          <p class="eyebrow">Guest Portal</p>
+          <h1 id="portal-dialog-title" class="modal-title">My Profile &amp; Stays</h1>
+        </div>
+        <button type="button" class="modal-close" data-close-dialog aria-label="Close guest portal">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="portal-body" id="portal-body">
+        <!-- Populated dynamically -->
+      </div>
+    </dialog>
+
+    <!-- ================================================================
+         MODAL 6: Gallery Lightbox
+         ================================================================ -->
+    <dialog id="lightbox-dialog" class="modal-lightbox" closedby="any" aria-labelledby="lightbox-caption">
+      <button type="button" class="lightbox-close" data-close-dialog aria-label="Close photo viewer">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </button>
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous photo">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+          <path d="m15 18-6-6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+      <figure class="lightbox-figure">
+        <img id="lightbox-img" src="" alt="" />
+        <figcaption id="lightbox-caption"></figcaption>
+      </figure>
+      <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next photo">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+          <path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </dialog>
+
+    <!-- ================================================================
+         MODAL 7: Mobile Navigation Drawer
+         ================================================================ -->
+    <dialog id="nav-drawer" class="nav-drawer" closedby="any" aria-label="Site navigation">
+      <div class="drawer-header">
+        <span class="brand-name">Aurelia Grand</span>
+        <button type="button" class="modal-close" data-close-dialog aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <nav class="drawer-nav" aria-label="Mobile">
+        <a href="#rooms" data-drawer-link>Rooms &amp; Suites</a>
+        <a href="#offers" data-drawer-link>Seasonal Offers</a>
+        <a href="#dining" data-drawer-link>Dining &amp; Bar</a>
+        <a href="#spa" data-drawer-link>Spa &amp; Experiences</a>
+        <a href="#gallery" data-drawer-link>Gallery</a>
+        <a href="#reviews" data-drawer-link>Guest Reviews</a>
+        <a href="#contact" data-drawer-link>Contact &amp; FAQ</a>
+      </nav>
+      <div class="drawer-actions">
+        <button type="button" class="btn btn-outline btn-full" id="drawer-auth-btn">Guest Registration</button>
+        <button type="button" class="btn btn-primary btn-full" data-open-booking>Book Stay</button>
+      </div>
+    </dialog>
+
+    <!-- Toast Notifications -->
+    <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
